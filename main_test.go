@@ -1,5 +1,7 @@
 package main
 
+import "go-audit-workers/internal/audit"
+
 import (
 	"os"
 	"reflect"
@@ -12,8 +14,8 @@ func TestAudit(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, n := range []int{1, 2, 8, 32} {
-		got := audit([]string{path, path, "missing"}, n)
-		if !reflect.DeepEqual(got, Counts{"login": 4, "_errors": 1}) {
+		got := process([]string{path, path, "missing"}, n)
+		if !reflect.DeepEqual(got, audit.Counts{"login": 4, "_errors": 1}) {
 			t.Fatal(n, got)
 		}
 	}

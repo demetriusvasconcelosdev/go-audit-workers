@@ -15,3 +15,11 @@ The audit package runs sequential or concurrent aggregation with an injected rea
 ## Verification
 
 Run `go test -race ./...` and `go vet ./...`.
+
+<!-- fluxo -->
+## Exemplo de execução
+
+Os dois arquivos de exemplo contêm três eventos. Execute a leitura com quatro trabalhadores e depois com apenas um. As duas execuções devem produzir dois logins e um logout.
+
+![Comparação das contagens paralela e sequencial](docs/fluxo/1.png)
+<!-- /fluxo -->
